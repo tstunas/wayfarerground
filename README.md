@@ -66,6 +66,10 @@ npm run dev
 
 브라우저에서 [http://localhost:3000](http://localhost:3000)을 열어 개발 서버를 확인합니다.
 
+## 폴더 구조
+
+앱 코드는 `src` 아래에 배치합니다. Next.js App Router는 `src/app`을 사용하고, 공통 UI는 `src/components`, 공통 유틸리티는 `src/lib`, 도메인 단위 기능은 `src/features`, 서버 전용 코드는 `src/server`, 데이터베이스 접근 코드는 `src/db`에 둡니다. Prisma 스키마와 마이그레이션은 Prisma CLI 기본 흐름을 유지하기 위해 최상단 `prisma` 디렉터리에 둡니다.
+
 ## 테스트
 
 ```bash
