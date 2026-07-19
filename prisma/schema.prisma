@@ -6,3 +6,90 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model Board {
+  id          String   @id @default(cuid())
+  slug        String   @unique @db.VarChar(64)
+  name        String   @db.VarChar(80)
+  description String?
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  threads Thread[]
+
+  @@index([sortOrder])
+}
+
+model Thread {
+  id                String       @id @default(cuid())
+  boardId           String
+  boardThreadNumber Int
+  title             String       @db.VarChar(160)
+  nature            ThreadNature @default(GENERAL)
+  ownerKeyHash      String       @db.VarChar(255)
+  replyCount        Int          @default(0)
+  isLocked          Boolean      @default(false)
+  bumpedAt          DateTime     @default(now())
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  board   Board   @relation(fields: [boardId], references: [id], onDelete: Restrict)
+  replies Reply[]
+
+  @@unique([boardId, boardThreadNumber])
+  @@index([boardId, bumpedAt])
+  @@index([bumpedAt])
+}
+
+model Reply {
+  id                String      @id @default(cuid())
+  threadId          String
+  replyNumber       Int
+  authorName        String?     @db.VarChar(80)
+  tripcode          String?     @db.VarChar(80)
+  editKeyHash       String      @db.VarChar(255)
+  rawContent        String
+  content           String
+  contentType       ContentType @default(TEXT)
+  bumpsThread       Boolean     @default(true)
+  remoteAddressHash String?     @db.VarChar(255)
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+
+  thread      Thread            @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  attachments ImageAttachment[]
+
+  @@unique([threadId, replyNumber])
+  @@index([threadId, createdAt])
+  @@index([createdAt])
+}
+
+model ImageAttachment {
+  id          String   @id @default(cuid())
+  replyId     String
+  storageKey  String   @unique @db.VarChar(255)
+  publicUrl   String
+  fileName    String?  @db.VarChar(255)
+  contentType String   @db.VarChar(120)
+  sizeBytes   Int
+  width       Int?
+  height      Int?
+  createdAt   DateTime @default(now())
+
+  reply Reply @relation(fields: [replyId], references: [id], onDelete: Cascade)
+
+  @@index([replyId])
+}
+
+enum ThreadNature {
+  GENERAL
+  ANCHOR
+  ORIGINAL
+}
+
+enum ContentType {
+  TEXT
+  AA
+  NOVEL
+}
