@@ -65,3 +65,14 @@ npm run dev
 ```
 
 브라우저에서 [http://localhost:3000](http://localhost:3000)을 열어 개발 서버를 확인합니다.
+
+## 테스트
+
+```bash
+npm run lint
+npm run test:unit
+npm run build
+npm run test:e2e
+```
+
+Playwright E2E 테스트는 빌드된 앱을 `npm run start`로 실행해 검증합니다.
