@@ -9,5 +9,7 @@ test("shows the landing page", async ({ page }) => {
       name: /to get started, edit the page\.tsx file/i,
     }),
   ).toBeVisible();
-  await expect(page.getByRole("link", { name: /documentation/i })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /documentation/i }),
+  ).toBeVisible();
 });
