@@ -21,6 +21,7 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",
+    "@t3-oss/env-nextjs": "^0.13.11",
     "2ch-trip": "^4.0.0",
     "date-fns": "^4.4.0",
     "es-toolkit": "^1.49.0",
